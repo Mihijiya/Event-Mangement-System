@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="header"><h2>Products - {{ vendor.name }}</h2></div>
+  <div class="grid">
+    {% for i in items %}
+      <div class="card">
+        <h3>{{ i.name }}</h3>
+        <p class="muted">Price: ₹ {{ '%.2f'|format(i.price) }}</p>
+        <form method="post" action="{{ url_for('cart_add', item_id=i.id) }}" class="row">
+          <input type="number" name="qty" min="1" value="1" style="max-width:90px">
+          <button class="btn">Add to Cart</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+  <p style="margin-top:16px"><a class="btn secondary" href="{{ url_for('cart_view') }}">Go to Cart</a></p>
+{% endblock %}

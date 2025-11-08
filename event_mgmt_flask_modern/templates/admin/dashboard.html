@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h3>Membership</h3>
+      <p class="muted">Add/Update vendor membership plans.</p>
+      <a class="btn" href="{{ url_for('admin_membership') }}">Open</a>
+    </div>
+    <div class="card">
+      <h3>User Management</h3>
+      <p class="muted">View all users (scaffold).</p>
+      <a class="btn" href="{{ url_for('admin_users') }}">Open</a>
+    </div>
+  </div>
+{% endblock %}

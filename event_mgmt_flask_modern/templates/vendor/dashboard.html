@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h3>Your Items</h3>
+      <p class="muted">View and manage your products.</p>
+      <a class="btn" href="{{ url_for('vendor_items') }}">Open</a>
+    </div>
+    <div class="card">
+      <h3>Add Item</h3>
+      <p class="muted">Insert a new product.</p>
+      <a class="btn" href="{{ url_for('vendor_items_add') }}">Open</a>
+    </div>
+    <div class="card">
+      <h3>Order Status</h3>
+      <p class="muted">Update user order statuses.</p>
+      <a class="btn" href="{{ url_for('vendor_status') }}">Open</a>
+    </div>
+  </div>
+{% endblock %}

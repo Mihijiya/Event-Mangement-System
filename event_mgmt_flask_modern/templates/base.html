@@ -1,0 +1,35 @@
+<!-- template for event management pages -->
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Event Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="nav">
+    <div class="inner container">
+      <div class="brand"><a href="{{ url_for('index') }}">EventMS</a></div>
+      <div>
+        {% if session.get('user_id') %}
+          <small class="muted">Hi, {{ session.get('name') }} ({{ session.get('role') }})</small>
+          &nbsp; <a class="btn secondary" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+        {% for cat,msg in messages %}
+          <div class="flash {{cat}}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

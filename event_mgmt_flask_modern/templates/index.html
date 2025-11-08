@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="header">
+    <h2>Event Management System</h2>
+    <small class="muted"></small>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Login</h3>
+      <p class="muted">Access your dashboard.</p>
+      <a class="btn" href="{{ url_for('login') }}">Continue</a>
+    </div>
+    <div class="card">
+      <h3>User Sign Up</h3>
+      <p class="muted">Create a user account to browse vendors, cart & checkout.</p>
+      <a class="btn secondary" href="{{ url_for('register_user') }}">Sign Up</a>
+    </div>
+    <div class="card">
+      <h3>Vendor Sign Up</h3>
+      <p class="muted">Vendors can add items and manage orders.</p>
+      <a class="btn secondary" href="{{ url_for('register_vendor') }}">Sign Up</a>
+    </div>
+  </div>
+{% endblock %}

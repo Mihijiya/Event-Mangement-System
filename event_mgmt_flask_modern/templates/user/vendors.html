@@ -1,0 +1,13 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="header"><h2>Vendors</h2></div>
+  <div class="grid">
+    {% for v in vendors %}
+      <div class="card">
+        <h3>{{ v.vendor_name }}</h3>
+        <a class="btn" href="{{ url_for('user_products', vendor_id=v.id) }}">Shop Items</a>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

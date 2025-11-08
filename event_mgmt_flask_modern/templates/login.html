@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="card" style="max-width:620px;margin:auto">
+    <div class="header">
+      <h2>Login</h2>
+    </div>
+    <form method="post" class="grid" style="grid-template-columns:1fr 2fr">
+      <label>Email</label><input name="email" required>
+      <label>Password</label><input name="password" type="password" required>
+      <div></div><button class="btn">Login</button>
+    </form>
+  </div>
+{% endblock %}

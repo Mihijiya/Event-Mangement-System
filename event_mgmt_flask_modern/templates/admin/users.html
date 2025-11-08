@@ -1,0 +1,13 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <div class="header"><h2>User Management</h2></div>
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr>
+      {% for u in users %}
+        <tr><td>{{u.id}}</td><td>{{u.name}}</td><td>{{u.email}}</td><td>{{u.role}}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

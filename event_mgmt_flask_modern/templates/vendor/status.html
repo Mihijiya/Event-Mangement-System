@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <div class="header"><h2>Orders</h2></div>
+    <table>
+      <tr><th>Order #</th><th>User</th><th>Email</th><th>Total</th><th>Status</th><th>Update</th></tr>
+      {% for o in orders %}
+        <tr>
+          <td>{{o.id}}</td><td>{{o.user_name}}</td><td>{{o.email}}</td>
+          <td>₹ {{ '%.2f'|format(o.total_amount) }}</td>
+          <td>{{o.status}}</td>
+          <td>
+            <form method="post" action="{{ url_for('vendor_status_update') }}" class="row">
+              <input type="hidden" name="order_id" value="{{o.id}}">
+              <select name="status">
+                {% for s in ['Received','Ready','OutForDelivery','Delivered','Cancelled'] %}
+                  <option {{'selected' if o.status==s else ''}}>{{s}}</option>
+                {% endfor %}
+              </select>
+              <button class="btn">Update</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

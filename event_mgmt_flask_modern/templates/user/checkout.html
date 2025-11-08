@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="card" style="max-width:800px;margin:auto">
+    <div class="header"><h2>Checkout</h2></div>
+    <form method="post" class="grid" style="grid-template-columns:1fr 2fr">
+      <label>Name</label><input name="name" required>
+      <label>Email</label><input name="email" required>
+      <label>Phone</label><input name="phone" required>
+      <label>Address</label><input name="address" required>
+      <label>City</label><input name="city" required>
+      <label>State</label><input name="state" required>
+      <label>Pincode</label><input name="pincode" required>
+      <label>Payment Method</label>
+      <select name="payment_method">
+        <option>COD</option>
+        <option>UPI</option>
+        <option>Card</option>
+      </select>
+      <div></div><button class="btn">Order Now</button>
+    </form>
+  </div>
+{% endblock %}

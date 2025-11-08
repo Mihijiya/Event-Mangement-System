@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="header"><h2>User Dashboard</h2></div>
+  <div class="grid">
+    {% for c in categories %}
+      <div class="card">
+        <h3>{{ c.name }}</h3>
+        <p class="muted">Browse vendors in this category.</p>
+        <a class="btn" href="{{ url_for('user_vendors', category_id=c.id) }}">Open</a>
+      </div>
+    {% endfor %}
+  </div>
+  <p style="margin-top:16px">
+    <a class="btn secondary" href="{{ url_for('cart_view') }}">Go to Cart</a>
+    <a class="btn secondary" href="{{ url_for('user_orders') }}">Order Status</a>
+  </p>
+{% endblock %}

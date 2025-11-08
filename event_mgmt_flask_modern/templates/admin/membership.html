@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <div class="header"><h2>Membership (Admin)</h2></div>
+    <table>
+      <tr><th>Vendor</th><th>Category</th><th>Plan</th><th>Status</th><th>Action</th></tr>
+      {% for v in vendors %}
+        <tr>
+          <td>{{ v.vendor_name }}</td>
+          <td>{{ v.category }}</td>
+          <td>{{ v.plan }}</td>
+          <td>{{ v.status }}</td>
+          <td>
+            {% if v.plan == 'None' %}
+              <form method="post" action="{{ url_for('admin_membership_add') }}" class="row">
+                <input type="hidden" name="vendor_id" value="{{ v.vendor_id }}">
+                <select name="plan"><option>6m</option><option>1y</option><option>2y</option></select>
+                <button class="btn">Add</button>
+              </form>
+            {% else %}
+              <form method="post" action="{{ url_for('admin_membership_update') }}" class="row">
+                <input type="hidden" name="vendor_id" value="{{ v.vendor_id }}">
+                <select name="plan">
+                  <option {{'selected' if v.plan=='6m' else ''}}>6m</option>
+                  <option {{'selected' if v.plan=='1y' else ''}}>1y</option>
+                  <option {{'selected' if v.plan=='2y' else ''}}>2y</option>
+                </select>
+                <select name="status">
+                  {% for s in ['active','inactive','suspended'] %}
+                    <option {{'selected' if v.status==s else ''}}>{{ s }}</option>
+                  {% endfor %}
+                </select>
+                <button class="btn">Update</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}
